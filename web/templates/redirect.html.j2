@@ -1,0 +1,21 @@
+{# SPDX-FileCopyrightText: 2026 Łukasz Gieryk #}
+{# SPDX-License-Identifier: MIT #}
+<!doctype html>
+<html lang="en" data-language-redirect data-languages='{{ language_codes|tojson }}'>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AMI – Almost a Million Ideas</title>
+    <link rel="stylesheet" href="assets/css/ami-palette.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/language.js" defer></script>
+  </head>
+  <body>
+    <main class="shell content-page">
+      <h1>Almost a Million Ideas<span class="title-dot">.</span></h1>
+      <nav aria-label="Language">
+        {% for choice in languages %}<p><a class="button-primary" href="{{ choice.code }}/index.html" data-language="{{ choice.code }}" lang="{{ choice.code }}">{{ choice.flag }} {{ choice.name }}</a></p>{% endfor %}
+      </nav>
+    </main>
+  </body>
+</html>

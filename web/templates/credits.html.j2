@@ -1,0 +1,50 @@
+{# SPDX-FileCopyrightText: 2026 Łukasz Gieryk #}
+{# SPDX-License-Identifier: MIT #}
+{% extends 'page.html.j2' %}
+{% macro credit_details(credit) -%}
+  {% for license in credit.licenses -%}
+    <a href="../licenses/{{ license }}.txt">{{ license }}</a>{% if not loop.last %}, {% endif %}
+  {%- endfor %}
+  {% for copyright in credit.copyrights %} · © {{ copyright }}{% endfor %}
+{%- endmacro %}
+{% macro credit_groups(groups) %}
+  {% for credit in groups %}
+  <div class="credit-group">
+    <p class="credit-line"><strong>{{ credit.labels|join(', ') }}:</strong> {{ credit_details(credit) }}</p>
+    {% if credit.extra %}<p class="credit-note">{{ credit.extra|urlize }}</p>{% endif %}
+  </div>
+  {% endfor %}
+{% endmacro %}
+{% block page_content %}
+  <p>{{ ui.credits_intro }}</p>
+  <section class="credit-section" aria-labelledby="ami-credits">
+    <h2 id="ami-credits">AMI</h2>
+    {{ credit_groups(shared_credits) }}
+  </section>
+  {% if projects %}
+  <section class="credit-section" aria-labelledby="project-credits">
+    <h2 id="project-credits">{{ ui.projects }}</h2>
+    {% for project in projects %}
+    <section class="credit-project" id="credits-{{ project.id }}">
+      <h3><a href="index.html#{{ project.id }}">({{ project.number }}) {{ project.title }}</a></h3>
+      {% set credits = project_credits[project.id] %}
+      {{ credit_groups(credits.content) }}
+      {{ credit_groups(credits.illustration) }}
+      {% if credits.assets %}
+      <div class="credit-materials">
+        <p class="credit-line"><strong>{{ ui.credits_materials }}:</strong></p>
+        <ul class="credit-assets">
+          {% for credit in credits.assets %}
+          <li>
+            <p class="credit-line">{% for path in credit.labels %}<code>{{ path }}</code>{% if not loop.last %}, {% endif %}{% endfor %}: {{ credit_details(credit) }}</p>
+            {% if credit.extra %}<p class="credit-note">{{ credit.extra|urlize }}</p>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </section>
+  {% endif %}
+{% endblock %}

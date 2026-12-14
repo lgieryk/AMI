@@ -1,0 +1,21 @@
+{# SPDX-FileCopyrightText: 2026 Łukasz Gieryk #}
+{# SPDX-License-Identifier: MIT #}
+{% extends 'page.html.j2' %}
+{% block page_content %}
+  <p>{{ ui.list_intro }}</p>
+  {% for project in projects %}
+  <section class="project-list-entry" id="{{ project.id }}">
+    <h2>({{ project.number }}) {{ project.title }}</h2>
+    <p>{{ project.description }}</p>
+    <dl class="project-list-facts">
+      <dt>{{ ui.project_id }}</dt><dd><code>{{ project.id }}</code></dd>
+      <dt>{{ ui.version }}</dt><dd>{{ project.version }}</dd>
+      {% if project.tags %}<dt>{{ ui.tags }}</dt><dd>{{ project.tags|join(', ') }}</dd>{% endif %}
+      {% if project.age %}<dt>{{ ui.suggested_age }}</dt><dd>{{ project.age }}</dd>{% endif %}
+      {% if project.requirements %}<dt>{{ ui.requirements }}</dt><dd>{{ project.requirements|join(', ') }}</dd>{% endif %}
+      {% if project.prerequisites %}<dt>{{ ui.prerequisites }}</dt><dd>{{ project.prerequisites }}</dd>{% endif %}
+    </dl>
+    <p class="project-list-links"><a href="index.html#{{ project.id }}">{{ ui.view_project }}</a> · <a href="{{ project.download }}" download>{{ ui.download }}</a></p>
+  </section>
+  {% else %}<p>{{ ui.empty }}</p>{% endfor %}
+{% endblock %}

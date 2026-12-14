@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Łukasz Gieryk
 # SPDX-License-Identifier: MIT
 
-"""Build standalone participant ZIPs from project entries and shared instructions."""
+"""Build the static AMI website and standalone participant ZIPs."""
 
 import argparse
 from dataclasses import dataclass
@@ -13,6 +13,10 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import yaml
+from jinja2 import TemplateError
+
+from content import read_markdown
+from website import build_site
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +36,7 @@ def spdx_values(text: str, field: str) -> list[str]:
         marker = f"{field}:"
         if marker in line:
             value = line.split(marker, 1)[1].strip()
-            value = value.removesuffix("-->").removesuffix("*/").strip()
+            value = value.removesuffix("-->").removesuffix("*/").removesuffix("#}").strip()
             if value and value not in values:
                 values.append(value)
     return values
@@ -77,13 +81,6 @@ def spdx_header(notices: list[Notice]) -> str:
     return "\n".join(lines) + "\n\n"
 
 
-def instruction_body(path: Path) -> str:
-    return "\n".join(
-        line for line in path.read_text(encoding="utf-8").splitlines()
-        if not line.strip().startswith("<!-- SPDX-")
-    ).strip()
-
-
 def word_count(text: str) -> int:
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"^\s*(?:#{1,6}\s+|[-*+]\s+|\d+\.\s+)", "", text, flags=re.M)
@@ -110,7 +107,8 @@ def load_mapping(path: Path) -> dict:
     return data
 
 
-def render_readme(metadata: dict, language: str, locale: dict) -> str:
+def render_readme(metadata: dict, language: str, locale: dict,
+                  getting_started: str) -> str:
     content = metadata["content"][language]
     labels = locale["package"]
     parts = [
@@ -132,12 +130,9 @@ def render_readme(metadata: dict, language: str, locale: dict) -> str:
             "## " + labels["prerequisites_heading"],
             markdown_text(required_text(content, "prerequisites", language)),
         ])
-    steps = labels["getting_started_steps"]
-    if not isinstance(steps, list) or not steps or not all(isinstance(item, str) and item.strip() for item in steps):
-        raise ValueError(f"{language}: getting_started_steps must be a non-empty list of text")
     parts.extend([
         "## " + labels["getting_started_heading"],
-        "\n".join(f"{number}. {step}" for number, step in enumerate(steps, 1)),
+        getting_started,
         f"[{labels['attribution_label']}](ATTRIBUTION.md)",
     ])
     return "\n\n".join(parts) + "\n"
@@ -160,7 +155,8 @@ def render_attribution(records: list[tuple[str, Notice]], labels: dict) -> str:
     return "\n\n".join(parts) + "\n"
 
 
-def build_project(root: Path, project_id: str, selected_languages: list[str] | None) -> list[Path]:
+def build_project(root: Path, project_id: str, selected_languages: list[str] | None,
+                  output_root: Path | None = None) -> list[Path]:
     if not re.fullmatch(r"[0-9]+-[a-z0-9]+(?:-[a-z0-9]+)*", project_id):
         raise ValueError(f"Invalid project ID: {project_id}")
     project = root / "projects" / project_id
@@ -184,7 +180,7 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
         instruction_paths.append(project / "owl.md")
     instruction_notices = [read_notice(root, path) for path in instruction_paths]
     instructions = spdx_header(instruction_notices) + "\n\n".join(
-        instruction_body(path) for path in instruction_paths
+        read_markdown(path) for path in instruction_paths
     ) + "\n"
     count = word_count(instructions)
     print(f"{project_id}: AGENTS.md has {count} words")
@@ -211,14 +207,17 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
             else:
                 asset_records.append((output, read_notice(root, path)))
 
-    destination = root / "dist" / "downloads"
+    destination = (output_root or root / "dist") / "downloads"
     destination.mkdir(parents=True, exist_ok=True)
     results = []
     for language in languages:
         locale_path = root / "web" / "loc" / f"{language}.yaml"
         locale = load_mapping(locale_path)
         locale_notice = read_notice(root, locale_path)
-        readme_notices = [metadata_notice, locale_notice]
+        getting_started_path = root / "web" / "pages" / language / "getting-started.md"
+        getting_started = read_markdown(getting_started_path)
+        readme_notices = [metadata_notice, locale_notice,
+                          read_notice(root, getting_started_path)]
         records = (
             [("AGENTS.md", notice) for notice in instruction_notices]
             + [("README.md", notice) for notice in readme_notices]
@@ -226,7 +225,10 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
         )
         files = {
             "AGENTS.md": instructions.encode("utf-8"),
-            "README.md": (spdx_header(readme_notices) + render_readme(metadata, language, locale)).encode("utf-8"),
+            "README.md": (
+                spdx_header(readme_notices)
+                + render_readme(metadata, language, locale, getting_started)
+            ).encode("utf-8"),
             "ATTRIBUTION.md": (
                 spdx_header([locale_notice]) + render_attribution(records, locale["package"])
             ).encode("utf-8"),
@@ -242,7 +244,7 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
                     package.writestr(name, data)
             archive.replace(output)
         results.append(output)
-        print(f"Created {output.relative_to(root)}")
+        print(f"Created downloads/{output.name}")
     return results
 
 
@@ -250,14 +252,33 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", action="append", help="Project ID; repeat to select several (default: all)")
     parser.add_argument("--language", action="append", help="Language code; repeat to select several (default: all available)")
+    parser.add_argument("--packages-only", action="store_true", help="Update ZIPs without rebuilding the website")
     args = parser.parse_args()
-    project_ids = args.project or sorted(path.parent.name for path in (ROOT / "projects").glob("*/metadata.yml"))
+    project_ids = list(dict.fromkeys(args.project or sorted(path.parent.name for path in (ROOT / "projects").glob("*/metadata.yml"))))
     if not project_ids:
         parser.error("No projects found")
     try:
-        for project_id in dict.fromkeys(project_ids):
-            build_project(ROOT, project_id, args.language)
-    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as error:
+        if args.packages_only:
+            for project_id in project_ids:
+                build_project(ROOT, project_id, args.language)
+        else:
+            with tempfile.TemporaryDirectory(prefix=".ami-build-", dir=ROOT) as temporary:
+                output = Path(temporary) / "dist"
+                output.mkdir()
+                for project_id in project_ids:
+                    build_project(ROOT, project_id, args.language, output)
+                build_site(ROOT, output, project_ids, args.language, load_mapping, read_notice)
+                previous = Path(temporary) / "previous-dist"
+                destination = ROOT / "dist"
+                if destination.exists():
+                    destination.rename(previous)
+                try:
+                    output.rename(destination)
+                except OSError:
+                    if previous.exists():
+                        previous.rename(destination)
+                    raise
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError, TemplateError) as error:
         print(f"Build failed: {error}", file=sys.stderr)
         return 1
     return 0

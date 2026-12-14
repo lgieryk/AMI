@@ -1,0 +1,46 @@
+{# SPDX-FileCopyrightText: 2026 Łukasz Gieryk #}
+{# SPDX-License-Identifier: MIT #}
+<!doctype html>
+<html lang="{{ language }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ ui.description }}">
+    <title>{% if page_title %}{{ page_title }} – {% endif %}AMI – {{ ui.title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/ami-palette.css?v={{ css_versions['ami-palette.css'] }}">
+    <link rel="stylesheet" href="../assets/css/site.css?v={{ css_versions['site.css'] }}">
+    {% for choice in languages %}<link rel="alternate" hreflang="{{ choice.code }}" href="../{{ choice.code }}/{{ page_file }}">{% endfor %}
+    <script src="../assets/js/language.js" defer></script>
+    {% block scripts %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header shell">
+      <nav class="site-nav" aria-label="{{ ui.navigation }}">
+        {% if page_file != 'index.html' %}<a class="nav-home" href="index.html">{{ ui.home }}</a>{% endif %}
+        <a href="about.html">{{ ui.about }}</a>
+        <a href="getting-started.html">{{ ui.getting_started }}</a>
+        <a class="nav-contribute" href="https://github.com/lgieryk/AMI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">{{ ui.suggest }}</a>
+      </nav>
+      <details class="language-picker">
+        <summary aria-label="{{ ui.language_label }}: {{ locale.language.name }}">{{ locale.language.flag }} {{ locale.language.label }}</summary>
+        <ul>
+          {% for choice in languages %}
+          <li><a href="../{{ choice.code }}/{{ page_file }}" data-language="{{ choice.code }}" lang="{{ choice.code }}"{% if choice.code == language %} aria-current="page"{% endif %}>{{ choice.flag }} {{ choice.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+    </header>
+    <main class="shell">{% block content %}{% endblock %}</main>
+    <footer class="site-footer shell">
+      <a class="logo logo-small" href="index.html" aria-label="{{ ui.home }}">AMI<span class="logo-dot" aria-hidden="true"></span></a>
+      <small>© {{ year }} Łukasz Gieryk</small>
+      <div class="footer-links">
+        <a href="catalogue.html">{{ ui.full_list }}</a>
+        <a class="footer-license" href="credits.html">{{ ui.credits }}</a>
+      </div>
+    </footer>
+  </body>
+</html>
