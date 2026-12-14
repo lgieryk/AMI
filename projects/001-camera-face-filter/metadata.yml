@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Łukasz Gieryk
+# SPDX-License-Identifier: CC-BY-4.0
+
+version: "1.0"
+
+tags:
+  - computer-vision
+  - creativity
+  - artificial-intelligence
+
+suggested_age: 10
+
+requirements:
+  - computer
+  - webcam
+  - ai-tool
+
+content:
+  pl:
+    title: "Filtr kamery jak z TikToka"
+    description: >-
+      Stwórz filtr do kamerki, który zamieni twoją twarz w piękność (lub bestię...).
+      Zaczniesz od podglądu obrazu z kamery, potem dodasz gotowy model AI
+      wykrywający oczy, usta i kontur twarzy. Dalej wymyślisz własny efekt:
+      śmieszny, straszny albo zupełnie inny.
+  en:
+    title: "A camera filter like on TikTok"
+    description: >-
+      Create a camera filter that turns your face into a beauty (or a beast...).
+      Start with a live camera preview, then add a ready-made AI model that
+      detects your eyes, mouth, and face outline. Next, invent your own effect:
+      funny, scary, or something else entirely.
