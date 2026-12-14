@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Łukasz Gieryk
+# SPDX-License-Identifier: MIT
+
+/dist/
+/build/
+/.venv/
+/*.egg-info/
+__pycache__/
+*.py[cod]

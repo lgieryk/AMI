@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Łukasz Gieryk
+# SPDX-License-Identifier: CC-BY-4.0
+
+requirements:
+  computer: "Komputer"
+  webcam: "Kamerka internetowa"
+  ai-tool: "Agent AI z dostępem do plików projektu"
+
+package:
+  requirements_heading: "Potrzebujesz"
+  prerequisites_heading: "Wiedza na start"
+  getting_started_heading: "Zaczynamy"
+  getting_started_steps:
+    - "Rozpakuj ZIP do osobnego folderu."
+    - "Otwórz ten folder w narzędziu AI, które potrafi czytać i zmieniać pliki projektu."
+    - "Poproś agenta, aby przeczytał AGENTS.md, i napisz: „Zaczynamy!”"
+  attribution_label: "Autorzy i licencje"
+  attribution_intro: "Informacje o materiałach wykorzystanych w tej paczce."
+  source_label: "Materiał źródłowy"

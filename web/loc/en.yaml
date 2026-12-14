@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Łukasz Gieryk
+# SPDX-License-Identifier: CC-BY-4.0
+
+requirements:
+  computer: "Computer"
+  webcam: "Webcam"
+  ai-tool: "An AI agent with access to the project files"
+
+package:
+  requirements_heading: "You need"
+  prerequisites_heading: "Starting knowledge"
+  getting_started_heading: "Getting started"
+  getting_started_steps:
+    - "Extract the ZIP into a separate folder."
+    - "Open that folder in an AI tool that can read and change project files."
+    - "Ask the agent to read AGENTS.md, then say: “Let's get started!”"
+  attribution_label: "Attribution and licenses"
+  attribution_intro: "Information about the materials used in this package."
+  source_label: "Source material"
