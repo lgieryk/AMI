@@ -1,0 +1,76 @@
+<!-- SPDX-FileCopyrightText: 2026 Łukasz Gieryk -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+# AMI project format
+
+## 1. Files and identity
+
+Each catalogue project occupies one directory in `projects/`, for example:
+
+```text
+projects/001-some-project/
+├── metadata.yml
+├── owl.md                 # optional, project-specific Owl guidance
+├── preview.webp           # required, catalogue illustration
+├── preview.webp.license   # copyright and license of the illustration
+└── assets/                # optional, resources for the participant
+```
+
+The directory name is the project ID. Use a numeric prefix and a descriptive lowercase English slug separated by hyphens, and keep the ID stable after publication.
+
+| Path | Required | Format |
+| --- | --- | --- |
+| `metadata.yml` | Yes | UTF-8 YAML following the schema below. |
+| `preview.webp` | Yes | WebP image, 300 × 300 pixels. |
+| `preview.webp.license` | Yes | UTF-8 copyright and license notice for the illustration. |
+| `owl.md` | No | UTF-8 Markdown containing project-specific Owl instructions in English. |
+| `assets/` | No | Directory of project resources and their required accompanying files. |
+
+## 2. Metadata fields
+
+Use UTF-8 YAML with a mapping at its root. Field names are case-sensitive. Localized text fields contain plain text, not HTML or Markdown.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `version` | Quoted string | Yes | Two non-negative integers separated by a dot, for example `"1.0"`. |
+| `categories` | List of strings | No | Reserved category identifiers. An empty list is valid. |
+| `tags` | List of strings | No | Descriptive identifiers. |
+| `suggested_age` | Positive integer | No | An approximate age hint for entering the subject, not a hard restriction or a programming difficulty rating. |
+| `requirements` | List of strings | No | Equipment or setup identifiers from the incrementally maintained vocabulary. |
+| `content` | Non-empty mapping of language codes | Yes | Localized entries keyed by language code, such as `pl` or `en`, with no fixed language count. |
+| `content.<lang>` | Mapping | For each included language | Contains the localized fields below. |
+| `content.<lang>.title` | Non-empty string | Yes | Short project title. |
+| `content.<lang>.description` | Non-empty string | Yes | Localized project description. |
+| `content.<lang>.prerequisites` | String | No | Localized knowledge or skill prerequisites. |
+
+Each included language requires its own `title` and `description`. Add further languages as additional keys under `content`.
+
+Increment the minor version component for small corrections. A major change signals that Owl should suggest a package update; detailed update rules remain to be agreed.
+
+The requirements vocabulary grows as projects introduce new identifiers. Its localized labels belong in `web/loc/<lang>.yaml` files.
+Tag labels also belong in these files, under `tags`.
+
+The catalogue derives topic levels from `suggested_age`: up to 10 is Curious,
+11–14 is Explorer, and 15 or older is Einstein. Projects without a suggested
+age have no topic-level badge.
+
+## 3. File notices
+
+Keep copyright and licensing information with each file, following the [licensing policy](licensing.md).
+
+Text files use `SPDX-FileCopyrightText` and `SPDX-License-Identifier` in comments appropriate to their format. Files that cannot contain comments, such as images or audio, use a sibling `<filename>.license` file, including the original extension. `preview.webp.license` covers `preview.webp`; apply the same convention to resources in `assets/`.
+
+Each notice identifies the applicable license using an exact SPDX identifier whose text is stored in root `LICENSES/`. Preserve supplied copyright notices, source information for external resources, and descriptions of modifications when applicable.
+
+## 4. Owl guidance chapters
+
+Organize `owl.md` under these level-two headings, in this order:
+
+| Heading | Contents |
+| --- | --- |
+| `First visible result` | A concrete starting result and an illustrative route to it. |
+| `Tips for Owl` | Topic-specific techniques and observations from trials. |
+| `Backup plan` | Short, complete recipes for example outcomes. |
+| `Troubleshooting` | Known project-specific failures and remedies. |
+
+The generated participant `AGENTS.md` contains `owl/instructions.md` first, followed by the project's `owl.md` when provided. Shared instructions explain how to use these chapters. Keep reusable behavior rules in the shared instructions and project details in `owl.md`.
