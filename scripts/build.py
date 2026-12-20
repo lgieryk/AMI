@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from urllib.parse import quote
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import yaml
@@ -20,6 +21,8 @@ from website import build_site
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE_BASE_URL = "https://github.com/lgieryk/AMI/blob/main/"
+LICENSE_BASE_URL = "https://lgieryk.github.io/AMI/licenses/"
 
 
 @dataclass
@@ -68,17 +71,6 @@ def read_notice(root: Path, path: Path) -> Notice:
         licenses,
         extra,
     )
-
-
-def spdx_header(notices: list[Notice]) -> str:
-    lines = []
-    for field, attribute in (
-        ("SPDX-FileCopyrightText", "copyrights"),
-        ("SPDX-License-Identifier", "licenses"),
-    ):
-        values = dict.fromkeys(value for notice in notices for value in getattr(notice, attribute))
-        lines.extend(f"<!-- {field}: {value} -->" for value in values)
-    return "\n".join(lines) + "\n\n"
 
 
 def word_count(text: str) -> int:
@@ -139,20 +131,23 @@ def render_readme(metadata: dict, language: str, locale: dict,
 
 
 def render_attribution(records: list[tuple[str, Notice]], labels: dict) -> str:
-    parts = ["# " + labels["attribution_label"], labels["attribution_intro"]]
+    parts = ["# " + labels["attribution_label"], "", labels["attribution_intro"]]
     previous_output = None
     for output, notice in records:
         if output != previous_output:
-            parts.append("## " + output)
+            parts.extend(["", "## " + output, ""])
             previous_output = output
-        parts.append(f"{labels['source_label']}: `{notice.source}`")
-        parts.extend(notice.copyrights)
-        parts.append(", ".join(
-            f"[{identifier}](LICENSES/{identifier}.txt)" for identifier in notice.licenses
-        ))
+        licenses = ", ".join(
+            f"[{identifier}]({LICENSE_BASE_URL}{quote(identifier)}.txt)"
+            for identifier in notice.licenses
+        )
+        details = " · ".join([licenses, *(f"© {value}" for value in notice.copyrights)])
+        source = f"[{notice.source}]({SOURCE_BASE_URL}{quote(notice.source)})"
+        line = f"- {labels['source_label']}: {source} — {details}"
         if notice.extra:
-            parts.append("\n".join("    " + line for line in notice.extra.splitlines()))
-    return "\n\n".join(parts) + "\n"
+            line += " · " + " · ".join(notice.extra.splitlines())
+        parts.append(line)
+    return "\n".join(parts) + "\n"
 
 
 def build_project(root: Path, project_id: str, selected_languages: list[str] | None,
@@ -179,7 +174,7 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
     if (project / "owl.md").is_file():
         instruction_paths.append(project / "owl.md")
     instruction_notices = [read_notice(root, path) for path in instruction_paths]
-    instructions = spdx_header(instruction_notices) + "\n\n".join(
+    instructions = "\n\n".join(
         read_markdown(path) for path in instruction_paths
     ) + "\n"
     count = word_count(instructions)
@@ -226,11 +221,10 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
         files = {
             "AGENTS.md": instructions.encode("utf-8"),
             "README.md": (
-                spdx_header(readme_notices)
-                + render_readme(metadata, language, locale, getting_started)
+                render_readme(metadata, language, locale, getting_started)
             ).encode("utf-8"),
             "ATTRIBUTION.md": (
-                spdx_header([locale_notice]) + render_attribution(records, locale["package"])
+                render_attribution(records, locale["package"])
             ).encode("utf-8"),
             **assets,
         }

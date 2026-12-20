@@ -35,6 +35,10 @@ The build must read SPDX comments and accompanying `.license` files from the mat
 
 Generated participant `README.md` and `AGENTS.md` files inherit the licenses and attribution of the AMI text they contain. Combining instructions must preserve attribution to their respective authors. Reference implementations from `ami-solutions` are not part of this distribution.
 
+Generated participant `README.md`, `AGENTS.md`, and `ATTRIBUTION.md` omit SPDX comment headers. Their notices are collected in `ATTRIBUTION.md` instead, with one line per source material under the output file it contributes to: a full GitHub source link, the license link, and all supplied copyright notices. Preserve additional source and modification notices on that line. The localized attribution text uses the same notice as the locale file already listed among the README sources. This presentation change does not replace source-file notices, infer authorship, or introduce project metadata defaults. Multiple contributors retain their respective attribution.
+
+License links in the readable credits point to the public AMI license pages, matching the website. Applicable full license texts are still bundled in the ZIP's `LICENSES/` directory, so the package remains self-contained offline. Required asset notices remain alongside their files.
+
 Website credits group attribution by shared AMI material and project, including illustrations and assets. Group identical notices while preserving distinct authors, licenses, sources, and modification notes. File-level notices remain the source of these records.
 
 AMI imposes no license on newly written participant code, music, or other work merely because AMI helped create it. Participants choose how to share their own work, subject to the actual terms of materials they reuse. Explain any relevant third-party obligations before introducing an asset or dependency with additional requirements.
