@@ -28,3 +28,20 @@ this checkout, so the script can also be called from another working directory.
 Each website build replaces `dist/` after successful generation. Use
 `--packages-only` to update ZIPs in `dist/downloads/` without rebuilding the
 website. The preview server accepts `--port` (default: `8000`).
+
+## GitHub Pages
+
+The [Pages workflow](../.github/workflows/pages.yml) builds the website and
+project ZIPs for pull requests targeting `main` and for pushes to `main`.
+Only successful builds of `main` are published. You can also run the workflow
+manually from the Actions tab; select `main` to publish.
+
+To enable publication, choose **Settings → Pages → Build and deployment →
+Source → GitHub Actions** in the GitHub repository. The workflow uses the
+automatic `GITHUB_TOKEN`; no personal access token is needed.
+
+Each deployment replaces the complete site with the contents of `dist/`.
+Previous ZIP versions are not retained automatically. Build failures stop
+publication, leaving the deployed site in place. Deployments run one at a
+time; a new push does not cancel an active deployment. New commits to a pull
+request cancel its previous workflow run.
