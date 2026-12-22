@@ -24,7 +24,9 @@ Check the submission against the [project format](project-format.md). Verify the
 
 Read the description as an invitation: does it communicate the starting possibility clearly and leave room for personal direction? Use an advanced AI model to review wording and translations, and manually correct the languages you know.
 
-Read `owl.md`, when supplied, with the shared Owl instructions. Check its standard chapters, a practical first route, adaptable backup ideas, and concrete troubleshooting learned from trials. Project guidance should add useful specifics without repeating the shared instructions or making one example compulsory.
+Read `owl.md`, when supplied, with the shared Owl instructions. Check the opening `Project` explanation for Owl, practical and adaptable `First steps`, topic-specific `Tips for Owl`, optional inspiration in `Backup ideas`, and concrete `Troubleshooting` learned from trials. The project explanation should describe the intended experience and participant choices, rather than duplicate the README invitation or prescribe a finished product. Project guidance should add useful specifics without repeating the shared instructions or making one example compulsory.
+
+Check that technology recommendations distinguish demonstrated approaches from untested suggestions and respect intended use and setup. Look for an easy loop of changing and trying the result, with visual or other experiential judgments kept separate from syntax and loading checks. Any suggested continuation should preserve the current result and the participant's choice to extend, switch, or stop; a chain of related projects is an opportunity, not a required progression.
 
 Check dependencies on particular models, sounds, or other resources. Could AI struggle to find suitable material, or could an online source disappear? Would supplied examples improve the result, such as recorded sound samples instead of a simple AI-generated synthesizer? Consider recommending examples in `assets/`. Verify that their licenses permit redistribution and the intended use, with sources and attribution preserved under the [licensing policy](licensing.md).
 
