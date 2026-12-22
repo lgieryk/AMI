@@ -68,9 +68,16 @@ Organize `owl.md` under these level-two headings, in this order:
 
 | Heading | Contents |
 | --- | --- |
-| `First visible result` | A concrete starting result and an illustrative route to it. |
-| `Tips for Owl` | Topic-specific techniques and observations from trials. |
-| `Backup plan` | Short, complete recipes for example outcomes. |
+| `Project` | A short explanation for Owl of the project idea, intended participant experience, and scope. |
+| `First steps` | A suggested sequence from the first visible result to initial additions, which can be adapted or replaced. |
+| `Tips for Owl` | Topic-specific techniques, approaches demonstrated in earlier trials, and observations, without prescribing a mandatory stack. |
+| `Backup ideas` | Concrete example ideas and short recipes for participants who need inspiration, offered as optional starting points to adapt. |
 | `Troubleshooting` | Known project-specific failures and remedies. |
 
-The generated participant `AGENTS.md` contains `owl/instructions.md` first, followed by the project's `owl.md` when provided. Shared instructions explain how to use these chapters. Keep reusable behavior rules in the shared instructions and project details in `owl.md`.
+The `Project` chapter addresses Owl, rather than repeating the localized invitation generated in the participant's README. In a few sentences, explain what the participant can explore, how their choices shape the result, and any important scope constraints. Do not prescribe a final product or put the implementation recipe here; that belongs in the following chapters.
+
+Describe technology options in `Tips for Owl` when helpful. Distinguish approaches that actually worked in trials from untested suggestions, and allow for the participant's preferred use and available environment. Keep the first route small, provide concrete alternatives when useful, and distinguish technical correctness from the participant's judgment of the result.
+
+The generated participant `AGENTS.md` contains `owl/instructions.md` first, followed by the project's `owl.md` when provided. The shared instructions refer to project chapters where relevant; there is no separate chapter explaining the chapter list. Keep reusable behavior rules in the shared instructions and project details in `owl.md`.
+
+The shared instructions cover a brief opening description and essential equipment, relevant preferences, proportionate verification, recovery, local history, and finishing or continuing. At the end of a planned stage, Owl summarizes the participant's actual decisions and their effect on the result, respects stopping, and can consult the English catalogue for a connected next project. Project guidance can suggest useful connections, without imposing a sequence or making every participant complete additional examples.

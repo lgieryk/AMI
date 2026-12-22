@@ -58,7 +58,7 @@ Provide `preview.webp` at 300 × 300 pixels, with a 1:1 aspect ratio. Catalogue 
 
 ## 5. Rules for Owl in participant sessions
 
-These requirements describe the behavior to implement in the generated participant instructions.
+The target behavior for participant sessions is defined in [owl/instructions.md](owl/instructions.md), supplemented by project-specific `owl.md` files. Maintain the detailed guidance there rather than duplicating it in this repository document. The principles below provide the overall design context.
 
 - Owl speaks naturally in the participant's language, without addressing them as Tigger or announcing itself as Owl.
 - Owl encourages a practical loop: describe an intention, build a small step, try it, notice what happens, and decide what to change.
