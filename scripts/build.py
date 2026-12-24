@@ -22,7 +22,8 @@ from website import build_site
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_BASE_URL = "https://github.com/lgieryk/AMI/blob/main/"
-LICENSE_BASE_URL = "https://lgieryk.github.io/AMI/licenses/"
+SITE_BASE_URL = "https://lgieryk.github.io/AMI/"
+LICENSE_BASE_URL = SITE_BASE_URL + "licenses/"
 
 
 @dataclass
@@ -99,6 +100,13 @@ def load_mapping(path: Path) -> dict:
     return data
 
 
+def render_instructions(text: str, language: str) -> str:
+    return (
+        text.replace("{{ ami_website_url }}", f"{SITE_BASE_URL}{language}/index.html")
+        .replace("{{ ami_catalogue_url }}", f"{SITE_BASE_URL}en/catalogue.html")
+    )
+
+
 def render_readme(metadata: dict, language: str, locale: dict,
                   getting_started: str) -> str:
     content = metadata["content"][language]
@@ -125,6 +133,7 @@ def render_readme(metadata: dict, language: str, locale: dict,
     parts.extend([
         "## " + labels["getting_started_heading"],
         getting_started,
+        f"{labels['website_label']} <{SITE_BASE_URL}{language}/index.html>",
         f"[{labels['attribution_label']}](ATTRIBUTION.md)",
     ])
     return "\n\n".join(parts) + "\n"
@@ -174,10 +183,10 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
     if (project / "owl.md").is_file():
         instruction_paths.append(project / "owl.md")
     instruction_notices = [read_notice(root, path) for path in instruction_paths]
-    instructions = "\n\n".join(
+    instruction_template = "\n\n".join(
         read_markdown(path) for path in instruction_paths
     ) + "\n"
-    count = word_count(instructions)
+    count = word_count(render_instructions(instruction_template, languages[0]))
     print(f"{project_id}: AGENTS.md has {count} words")
     if count > 1000:
         print(f"Warning: {project_id} exceeds the 1,000-word review threshold.", file=sys.stderr)
@@ -219,7 +228,7 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
             + asset_records
         )
         files = {
-            "AGENTS.md": instructions.encode("utf-8"),
+            "AGENTS.md": render_instructions(instruction_template, language).encode("utf-8"),
             "README.md": (
                 render_readme(metadata, language, locale, getting_started)
             ).encode("utf-8"),

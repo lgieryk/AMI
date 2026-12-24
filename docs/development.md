@@ -29,6 +29,12 @@ Each website build replaces `dist/` after successful generation. Use
 `--packages-only` to update ZIPs in `dist/downloads/` without rebuilding the
 website. The preview server accepts `--port` (default: `8000`).
 
+`SITE_BASE_URL` in `scripts/build.py` sets the published site address used
+for participant README links, Owl links, and license links. The generator
+replaces `{{ ami_website_url }}` and `{{ ami_catalogue_url }}` in Owl
+instructions with the package-language website URL and the English catalogue
+URL, respectively.
+
 ## GitHub Pages
 
 The [Pages workflow](../.github/workflows/pages.yml) builds the website and
