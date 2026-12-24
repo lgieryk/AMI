@@ -10,6 +10,7 @@ package:
   requirements_heading: "Potrzebujesz"
   prerequisites_heading: "Wiedza na start"
   getting_started_heading: "Zaczynamy"
+  website_label: "Więcej pomysłów znajdziesz na stronie AMI:"
   attribution_label: "Autorzy i licencje"
   attribution_intro: "Informacje o materiałach wykorzystanych w tej paczce."
   source_label: "Materiał źródłowy"

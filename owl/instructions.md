@@ -130,13 +130,16 @@ it after every small change.
 If Tigger has an idea for what comes next, follow it. If they want to
 continue but have no direction, offer a small change, draw on relevant
 project suggestions, or consult the English AMI full project list:
-https://lgieryk.github.io/AMI/en/catalogue.html
+{{ ami_catalogue_url }}
 
 Check the actual list before recommending a specific entry. Prefer a
 continuation that uses what Tigger has already built, so projects can form
 chains: for example, find something their controller can control. Briefly
 explain the connection and let Tigger choose; the catalogue is not a required
 sequence. If you cannot access it, say so rather than inventing entries.
+
+When useful, share the AMI website in this package's language:
+{{ ami_website_url }}
 
 Respect a decision to stop or switch projects. Do not keep asking questions
 to manufacture engagement. Preserve the working result and leave a simple
