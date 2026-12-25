@@ -5,6 +5,8 @@ requirements:
   computer: "Komputer"
   webcam: "Kamerka internetowa"
   ai-tool: "Agent AI z dostępem do plików projektu"
+  smartphone: "Smartfon"
+  printer: "Drukarka"
 
 package:
   requirements_heading: "Potrzebujesz"
@@ -22,8 +24,9 @@ language:
 
 tags:
   computer-vision: "Rozpoznawanie obrazu"
-  creativity: "Twórczość"
+  creativity: "Kreatywność"
   artificial-intelligence: "Sztuczna inteligencja"
+  augmented-reality: "Rozszerzona rzeczywistość"
 
 levels:
   curious: "Ciekawski"
