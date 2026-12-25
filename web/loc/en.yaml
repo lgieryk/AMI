@@ -5,6 +5,8 @@ requirements:
   computer: "Computer"
   webcam: "Webcam"
   ai-tool: "An AI agent with access to the project files"
+  smartphone: "Smartphone"
+  printer: "Printer"
 
 package:
   requirements_heading: "You need"
@@ -24,6 +26,7 @@ tags:
   computer-vision: "Computer vision"
   creativity: "Creativity"
   artificial-intelligence: "Artificial intelligence"
+  augmented-reality: "Augmented reality"
 
 levels:
   curious: "Curious"
