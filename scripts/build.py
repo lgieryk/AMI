@@ -16,13 +16,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import yaml
 from jinja2 import TemplateError
 
-from content import read_markdown
+from content import SITE_BASE_URL, read_markdown, render_instructions
 from website import build_site
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_BASE_URL = "https://github.com/lgieryk/AMI/blob/main/"
-SITE_BASE_URL = "https://lgieryk.github.io/AMI/"
 LICENSE_BASE_URL = SITE_BASE_URL + "licenses/"
 
 
@@ -98,13 +97,6 @@ def load_mapping(path: Path) -> dict:
     if not isinstance(data, dict):
         raise ValueError(f"{path.name}: expected a YAML mapping")
     return data
-
-
-def render_instructions(text: str, language: str) -> str:
-    return (
-        text.replace("{{ ami_website_url }}", f"{SITE_BASE_URL}{language}/index.html")
-        .replace("{{ ami_catalogue_url }}", f"{SITE_BASE_URL}en/catalogue.html")
-    )
 
 
 def render_readme(metadata: dict, language: str, locale: dict,
