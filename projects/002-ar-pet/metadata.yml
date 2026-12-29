@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Łukasz Gieryk
+# SPDX-License-Identifier: CC-BY-4.0
+
+version: "1.0"
+
+tags:
+  - augmented-reality
+  - computer-vision
+  - creativity
+
+suggested_age: 12
+
+requirements:
+  - computer
+  - smartphone
+  - printer
+  - ai-tool
+
+content:
+  pl:
+    title: "Wirtualny zwierzak"
+    description: >-
+      Sprawisz, aby wirtualny kotek (lub szczeniak) pojawił się na stole.
+      Będzie biegał za zabawką, jadł z miski albo robił to, co samodzielnie wymyślisz.
+      Zaczniesz od wydrukowania specjalnych kodów AR do filmowania telefonem.
+      Wspólnie napiszemy aplikację, dzięki której
+      na pierwszym kodzie pojawi się zwierzak. Potem dodamy reakcje na drugi kod z zabawką.
+      Przesuwaj karty, oglądaj reakcje i decyduj, co chcesz zmienić.
+  en:
+    title: "A virtual pet"
+    description: >-
+      Make a virtual kitten (or puppy) appear on your table.
+      It can chase a toy, eat from a bowl, or do something you come up with
+      yourself. Start by printing special AR codes on cards to view through
+      your phone's camera. Together, we'll write an application that makes
+      your pet appear on the first card. Then we'll add reactions to
+      a second card — the one with the toy. Move the cards, watch the
+      reactions, and decide what you'd like to change.
