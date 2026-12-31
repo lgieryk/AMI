@@ -26,6 +26,8 @@ These roles describe participant sessions. An agent working on the AMI repositor
 
 Kanga and Christopher Robin are optional support roles. Either or both may be absent; projects and participant instructions must account for Tigger working with Owl alone.
 
+In `owl/instructions.md` and project `owl.md` files, use Tigger and Owl for the session roles; pronouns and direct instructions to Owl as “you” are welcome. Use the other role names only where their definitions apply. These are authoring requirements. Project invitations, metadata, participant-facing README text, interfaces, and example conversations use natural language without these internal names.
+
 ## 3. Designing AMI projects
 
 When designing AMI projects and participant instructions:
