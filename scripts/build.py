@@ -180,8 +180,8 @@ def build_project(root: Path, project_id: str, selected_languages: list[str] | N
     ) + "\n"
     count = word_count(render_instructions(instruction_template, languages[0]))
     print(f"{project_id}: AGENTS.md has {count} words")
-    if count > 1000:
-        print(f"Warning: {project_id} exceeds the 1,000-word review threshold.", file=sys.stderr)
+    if count >= 2500:
+        print(f"Warning: {project_id} reaches the 2,500-word review threshold; aim for fewer words.", file=sys.stderr)
 
     metadata_notice = read_notice(root, metadata_path)
     assets = {}

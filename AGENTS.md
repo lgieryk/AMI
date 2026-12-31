@@ -42,6 +42,8 @@ Project authors should record observations from their demo trials: what worked, 
 
 Follow [the project entry format](docs/project-format.md) when adding or editing a directory in `projects/`. It defines the required and optional files, the `metadata.yml` fields, standard Owl guidance chapters, and file-level notices. Follow [the licensing policy](docs/licensing.md) for attribution and contributed resources.
 
+Write project guidance as an addition to `owl/instructions.md`, which precedes it in the generated participant `AGENTS.md`. Aim for fewer than 2,500 words in that combined file, excluding linked assets. Keep shared behavior there, project-specific decisions in `owl.md`, and lengthy recipes or diagnostics in linked `assets/` files read when needed. Remove repeated rules and introductions that merely restate a heading. Review the assembled instructions as well as the source files.
+
 ### Project illustrations
 
 Use simple, fairly abstract vector artwork in the [AMI palette](web/static/css/ami-palette.css). Illustrations should suggest each project's idea and form a visually coherent series, including artwork supplied by contributors.
