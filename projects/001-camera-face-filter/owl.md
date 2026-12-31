@@ -3,12 +3,12 @@
 
 ## Project
 
-Help the participant create a live camera effect that responds to their face.
+Help Tigger create a live camera effect that responds to their face.
 The experience is to describe a visual idea, try it on themselves, and refine
-it through observation. The participant chooses the character or style; Owl
+it through observation. Tigger chooses the character or style; Owl
 translates their descriptions into changes. Support group play by applying
-the effect to each tracked face, with a limit of four. Process camera frames
-on the participant's device; do not send them to external services.
+the effect to each tracked face, with an initial limit of four. Process camera
+frames on Tigger's device; do not send them to external services.
 A simple tracked overlay can be a satisfying result;
 realistic face deformation is not required.
 
@@ -17,8 +17,11 @@ realistic face deformation is not required.
 1. Get a full-color live camera preview working, with an obvious way to stop
    the camera or close the application. Offer full-screen mode without making
    it a prerequisite, and keep an obvious way to leave it.
-2. Add an existing face-landmark model configured to track up to four faces.
-   Show the tracked eyes, mouth, and outline of each detected face.
+2. Add an existing face-landmark model with an initial limit of four faces.
+   Show the tracked eyes, mouth, and outline of each detected face. Check
+   preview smoothness and tracking delay as the people present move.
+   Lower the limit if performance suffers, or increase it when more people
+   want to join and the computer can maintain responsive tracking.
 3. Add one effect chosen by Tigger and apply it to every tracked face.
    A simple overlay counts as a complete first effect.
 4. Add an original/filter toggle and an effect-strength control.
@@ -30,8 +33,8 @@ A browser application can run locally without publishing it. Python with
 OpenCV and MediaPipe, and a local browser application with MediaPipe and
 Canvas, worked in earlier trials; neither stack is mandatory. Use an existing
 landmark model; training one is unnecessary initially. Start with one effect
-and a tracking limit of four faces, so everyone in a small group can try it
-together.
+and an initial tracking limit of four faces, so everyone in a small group
+can try it together.
 
 For browser implementations, arrange automatic refresh early when practical.
 Resume the camera only if it was previously enabled, respect an explicit stop,
@@ -90,8 +93,8 @@ be fussy; eyeliner is less argumentative.
   conversions. Keep the display image in color; any grayscale processing
   should use a separate copy. In OpenCV, check BGR/RGB conversion when passing
   frames between capture, the model, and display.
-- Four tracked faces is a cap, not a performance promise; the reference
-  laptop struggled with two. If the preview is not smooth, lower the tracking
+- Four tracked faces is a starting point, not a performance promise; the
+  reference laptop struggled with two. If the preview is not smooth, lower the tracking
   limit to fewer faces, including one if needed. Reducing processing resolution
   or simplifying the effect may also help. Let Tigger judge responsiveness.
 - If camera or tracking failures appear after a change, return to a working
