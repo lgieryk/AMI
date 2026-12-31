@@ -23,6 +23,7 @@ language:
   name: "English"
 
 tags:
+  music: "Music"
   computer-vision: "Computer vision"
   creativity: "Creativity"
   artificial-intelligence: "Artificial intelligence"

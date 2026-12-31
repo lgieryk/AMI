@@ -23,6 +23,7 @@ language:
   name: "Polski"
 
 tags:
+  music: "Muzyka"
   computer-vision: "Rozpoznawanie obrazu"
   creativity: "Kreatywność"
   artificial-intelligence: "Sztuczna inteligencja"

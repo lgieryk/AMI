@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Łukasz Gieryk
+# SPDX-License-Identifier: CC-BY-4.0
+
+version: "1.0"
+
+tags:
+  - music
+  - computer-vision
+  - creativity
+
+suggested_age: 12
+
+requirements:
+  - computer
+  - webcam
+  - ai-tool
+
+content:
+  pl:
+    title: "Instrument z powietrza"
+    description: >-
+      Zamień ruchy dłoni w dźwięk instrumentu!
+      Gitara? Theremin, na którym gra się bez dotykania?
+      A może instrument, którego jeszcze nie ma?
+      Wspólnie stworzymy aplikację, która wykryje Twoje dłonie przez kamerkę
+      i pozwoli grać wybranymi gestami. Ty zdecydujesz, jakie ruchy
+      wydobywają dźwięki i jak ma brzmieć Twój instrument.
+      Zagraj, posłuchaj efektów i zmieniaj go po swojemu.
+  en:
+    title: "An instrument out of thin air"
+    description: >-
+      Turn your hand movements into the sound of an instrument!
+      A guitar? A theremin you play without touching it?
+      Or an instrument that doesn't exist yet?
+      Together, we'll build an app that uses a webcam to track your hands
+      and lets you play using gestures you choose. You decide which movements
+      make sounds and what your instrument should sound like.
+      Play, listen, and keep shaping it your way.
