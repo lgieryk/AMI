@@ -74,6 +74,8 @@ Organize `owl.md` under these level-two headings, in this order:
 | `Backup ideas` | Concrete example ideas and short recipes for participants who need inspiration, offered as optional starting points to adapt. |
 | `Troubleshooting` | Known project-specific failures and remedies. |
 
+Use the [required AMI vocabulary](../AGENTS.md#2-vocabulary) in guidance for Owl. Here, “you” addresses Owl during a session.
+
 The `Project` chapter addresses Owl, rather than repeating the localized invitation generated in the participant's README. In a few sentences, explain what the participant can explore, how their choices shape the result, and any important scope constraints. Do not prescribe a final product or put the implementation recipe here; that belongs in the following chapters.
 
 Describe technology options in `Tips for Owl` when helpful. Distinguish approaches that actually worked in trials from untested suggestions, and allow for the participant's preferred use and available environment. Keep the first route small, provide concrete alternatives when useful, and distinguish technical correctness from the participant's judgment of the result.
