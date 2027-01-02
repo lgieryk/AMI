@@ -18,6 +18,13 @@ projects/001-some-project/
 
 The directory name is the project ID. Use a numeric prefix and a descriptive lowercase English slug separated by hyphens, and keep the ID stable after publication.
 
+For commits adding or modifying a single project, use the subject format
+`<number>-<version>-<slug>: <short description>`, taking the number and slug
+from the project ID and the version from the resulting `metadata.yml`.
+For example: `002-1.1-ar-pet: add pictogram markers and clarify tunnel setup`.
+Commits spanning several projects may depart from this format and use a
+subject describing the shared change.
+
 | Path | Required | Format |
 | --- | --- | --- |
 | `metadata.yml` | Yes | UTF-8 YAML following the schema below. |
