@@ -4,19 +4,18 @@
 ## Project
 
 Help Tigger bring a virtual pet onto a real table using augmented reality (AR)
-and invent play by moving and rotating cards with printed AR codes, such as Hiro.
+and invent play by moving and rotating cards with printed AR markers.
 Through the smartphone's camera, Tigger sees the pet and virtual objects
 positioned on the table by these cards. Tigger chooses the pet's name, size,
 and how it responds to toys, food, or other ideas of their own.
 
 ## First steps
 
-1. Ask whether Tigger already has printed AR codes from another AMI AR
-   project. If so, use those cards and go straight to step 2. Otherwise,
-   create a one-page PDF with eight distinct Hiro-style AR codes on cards in a
-   2 × 4 layout filling the paper's height, leaving only side strips to trim.
-   Preserve generous white margins on each card. Set up a server and laptop
-   page for downloading and printing the PDF.
+1. Set up a server and laptop page offering the printable A4 and US Letter
+   sheets from the [pictogram kit](assets/ar-pictograms.zip). If Tigger already
+   has printed AR markers from another project, suggest reusing them instead
+   of printing new cards. Otherwise, help Tigger choose the paper format and
+   print at actual size.
 2. Create a phone page showing a cube on a chosen card; link to it through
    a URL QR code on the laptop page. Strongly prefer the recipe in
    [Suggested AR setup](#suggested-ar-setup). This longer stage needs
@@ -39,14 +38,21 @@ and how it responds to toys, food, or other ideas of their own.
   when cards disappear and return.
 - Use pictograms near cards and small panels that leave the camera view clear.
   Make the effects of interactions visible.
+- Call cards by their pictured names, such as “arrow” or “umbrella”, rather
+  than catalog numbers.
 
 ### Suggested AR setup
 
 - A-Frame and AR.js with a simple Python server worked in the trial. Use
   current compatible releases and keep setup lightweight.
+- For the supplied pictograms, register the chosen `.patt` files as pattern
+  markers; use `detectionMode: mono` and `patternRatio: 0.5` in AR.js. For
+  other cards, use the matching detector settings and templates.
 - Run the application on the laptop and provide trusted HTTPS through a
   Cloudflare Quick Tunnel so the phone can use its camera. Generate the URL
   QR automatically; Tigger should not need to configure certificates or enter IPs.
+  Update the QR whenever the tunnel URL changes, including after restarting
+  the tunnel, so Tigger can reopen the phone page at its current address.
 - The QR opens the phone page; printed AR codes position the virtual objects.
   Use the rear camera and preserve the full camera image and correct AR
   perspective in both phone orientations. Image/overlay alignment was a key
@@ -64,6 +70,8 @@ and how it responds to toys, food, or other ideas of their own.
 
 ## Troubleshooting
 
+- If the phone cannot open the page, check that the local server responds,
+  the tunnel is running, and the QR contains its current URL.
 - Print cards on thicker paper to help them stay flat, preserving white
   margins. Use even lighting; a plain, light-colored matte tablecloth can
   help separate the AR codes from the table's texture.
